@@ -1,8 +1,5 @@
-// src/employees/employees.service.ts
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { Services } from '../generated/prisma/client';
-
 
 @Injectable()
 export class EmployeesService {
@@ -19,6 +16,7 @@ export class EmployeesService {
     const employee = await this.prisma.employees.findUnique({
       where: { id: employeeId },
     });
+
     if (!employee) {
       throw new NotFoundException(`Empleado ${employeeId} no encontrado`);
     }
@@ -29,10 +27,11 @@ export class EmployeesService {
     });
   }
 
-  async findServices(employeeId: number): Promise<Services[]> {
+  async findServices(employeeId: number) {
     const employee = await this.prisma.employees.findUnique({
       where: { id: employeeId },
     });
+
     if (!employee) {
       throw new NotFoundException(`Empleado ${employeeId} no encontrado`);
     }
@@ -47,13 +46,10 @@ export class EmployeesService {
       },
     });
 
-    const services: Services[] = [];
-    for (const relation of relations) {
-      if (relation.service) {
-        services.push(relation.service);
-      }
-    }
-
-    return services;
+    return relations
+      .map((relation) => relation.service)
+      .filter((service): service is NonNullable<typeof service> =>
+        Boolean(service),
+      );
   }
 }
