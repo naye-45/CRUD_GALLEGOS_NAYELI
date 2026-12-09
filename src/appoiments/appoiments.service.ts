@@ -6,7 +6,7 @@ import { CancelAppointmentDto } from './dto/cancel-appoiment.dto';
 @Injectable()
 export class AppoimentsService {
   constructor(private readonly prisma: PrismaService) {}
-
+// Verificar que el cliente exista
   async create(createAppointmentDto: CreateAppointmentDto) {
     const user = await this.prisma.users.findUnique({
       where: { id: createAppointmentDto.userId },
