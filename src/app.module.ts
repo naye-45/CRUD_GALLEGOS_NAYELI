@@ -8,6 +8,7 @@ import { ServicesModule } from './services/services.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { UsersModule } from './users/users.module';
+import { SchedulesModule } from './schedules/schedules.module';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
